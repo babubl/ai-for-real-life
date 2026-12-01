@@ -29,12 +29,15 @@
 
   document.querySelectorAll('.copy').forEach(function(b){
     b.addEventListener('click',function(){
-      var pre=b.parentElement.querySelector('pre');if(!pre)return;var t=pre.textContent;
+      var pre=b.parentElement.querySelector('pre');if(!pre)return;var t=pre.textContent;var lb=b.parentElement.querySelector('.lbl');(window.track||function(){})('prompt_copied',{label:lb?lb.textContent:t.slice(0,40)});
       var done=function(msg){b.textContent=msg;setTimeout(function(){b.textContent='Copy'},1800)};
       var fallback=function(){try{var r=document.createRange();r.selectNodeContents(pre);var s=window.getSelection();s.removeAllRanges();s.addRange(r);done('Selected')}catch(e){done('Copy failed')}};
       if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){done('Copied')},fallback)}else fallback();
     });
   });
+
+  document.querySelectorAll('details.deeper').forEach(function(d){d.addEventListener('toggle',function(){if(d.open){var a=d.closest('article,section');(window.track||function(){})('go_deeper_opened',{section:a&&a.id||''})}})});
+  document.querySelectorAll('details.check').forEach(function(d){d.addEventListener('toggle',function(){if(d.open){var a=d.closest('article,section');(window.track||function(){})('checkpoint_opened',{section:a&&a.id||''})}})});
 
   /* label stacked table cells for small screens, once */
   document.querySelectorAll('table.stack').forEach(function(tb){

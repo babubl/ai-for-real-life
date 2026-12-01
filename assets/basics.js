@@ -8,7 +8,7 @@
   const ticks=[...document.querySelectorAll('input[data-l]')];
   const tocLinks=[...document.querySelectorAll('#lessonJump option[data-l]')];
   const paintToc=()=>{let c=0;ticks.forEach(t=>{const a=tocLinks[+t.dataset.l-1];if(t.checked)c++;if(a)a.textContent=a.dataset.t+(t.checked?' ✓':'')});const pt=document.getElementById('lessonProg');if(pt)pt.textContent=c+' of '+ticks.length+' lessons done';const pl=document.getElementById('lessonLine');if(pl)pl.style.width=(c/ticks.length*100)+'%'};
-  ticks.forEach(t=>{t.checked=!!got[t.dataset.l];t.addEventListener('change',()=>{got[t.dataset.l]=t.checked?1:0;store.set('aiSchool',JSON.stringify(got));paintToc()})});
+  ticks.forEach(t=>{t.checked=!!got[t.dataset.l];t.addEventListener('change',()=>{if(t.checked)(window.track||function(){})('lesson_completed',{lesson:+t.dataset.l});got[t.dataset.l]=t.checked?1:0;store.set('aiSchool',JSON.stringify(got));paintToc()})});
   paintToc();
 
   /* mango perceptron */
@@ -76,18 +76,23 @@
     g('qs').innerHTML=Q.map((q,i)=>'<div class="q" data-i="'+i+'"><p>'+(i+1)+'. '+esc(q[0])+'</p><div class="opts">'+q[1].map((o,j)=>'<button type="button" data-j="'+j+'">'+esc(o)+'</button>').join('')+'</div><div class="why"></div></div>').join('');
     g('qs').querySelectorAll('.q').forEach(div=>{const i=+div.dataset.i;div.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{if(ans[i]!==undefined)return;const j=+b.dataset.j;ans[i]=j;
       div.querySelectorAll('button').forEach(x=>{const k=+x.dataset.j;if(k===Q[i][2])x.classList.add('right');else if(k===j)x.classList.add('wrong');x.setAttribute('aria-disabled','true')});
-      div.querySelector('.why').textContent=(j===Q[i][2]?'Correct. ':'Not quite. ')+Q[i][3];score()}))});
+      div.querySelector('.why').textContent=(j===Q[i][2]?'Correct. ':'Not quite. ')+Q[i][3];(window.track||function(){})('quiz_question_answered',{question:i+1,correct:j===Q[i][2]});score()}))});
   };
   const score=()=>{const n=Object.keys(ans).length;const s=Object.entries(ans).filter(([i,j])=>Q[i][2]===j).length;const T=Q.length,P=Math.ceil(T*0.7);g('score').textContent=s+' / '+T;
     g('verdict').textContent=n<T?(T-n)+' to go':(s>=P?'You\'ve got the foundations.':'Revise the lessons you missed and retake');
-    if(n===T&&s>=P)store.set('aiSchoolPassed','1')};
-  g('retake').addEventListener('click',()=>{ans={};renderQ();score()});
+    if(n===T&&s>=P)store.set('aiSchoolPassed','1');if(n===T&&!score.sent){score.sent=1;(window.track||function(){})('final_quiz_completed',{score:s,total:T,passed:s>=P})}};
+  g('retake').addEventListener('click',()=>{ans={};score.sent=0;renderQ();score()});
   renderQ();score();
 
   const lj=document.getElementById('lessonJump');
   lj.addEventListener('change',()=>{const t=document.getElementById(lj.value);if(t){t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});history.replaceState(null,'','#'+lj.value)}});
   if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)lj.value=e.target.id})},{rootMargin:'-30% 0px -60% 0px'});['l1','l2','l3','l4','l5','l6','l7','l8','l9','l10','l11','l12','exam'].forEach(id=>{const el=document.getElementById(id);if(el)io.observe(el)})}
 
+  const used={};const exp=n=>{if(!used[n]){used[n]=1;(window.track||function(){})('experiment_used',{name:n})}};
+  document.getElementById('mstep').addEventListener('click',()=>exp('mango_perceptron'));document.getElementById('m10').addEventListener('click',()=>exp('mango_perceptron'));
+  ['nRain','nTime','nEnergy','wRain','wTime','wEnergy'].forEach(id=>g(id).addEventListener('input',()=>exp('neuron')));
+  ['bRate','bSens','bFp'].forEach(id=>g(id).addEventListener('input',()=>exp('base_rate')));
+  g('thr').addEventListener('input',()=>exp('threshold'));
   /* base-rate calculator */
   const nf=new Intl.NumberFormat('en-IN');
   const bayes=()=>{const r=+g('bRate').value,se=+g('bSens').value/100,fp=+g('bFp').value/100;

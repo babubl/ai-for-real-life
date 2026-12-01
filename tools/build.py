@@ -11,7 +11,7 @@ import json, re, pathlib
 
 SITE = "https://aiforreallife.in/"
 UPDATED = "November 2026"
-V = "20261124h"
+V = "20261201a"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 MARK = ('<svg viewBox="0 0 32 32" width="{s}" height="{s}" aria-hidden="true" focusable="false">'
@@ -81,14 +81,14 @@ def header(active, cta):
 """
 
 def footer(js):
-    scripts = f'<script src="assets/site.js?v={V}"></script>\n' + "".join(
+    scripts = f'<script src="assets/analytics.js?v={V}"></script>\n<script src="assets/site.js?v={V}"></script>\n' + "".join(
         f'<script src="{j}?v={V}"></script>\n' for j in js)
     return f"""<footer class="site-foot">
   <div class="container">
     <div class="foot-grid">
       <div class="foot-brand">
         <a class="brand" href="./" aria-label="AI for Real Life, home">{MARK.format(s=28, bg='#2A36B1')}<span class="wm">AI <i>for</i> Real Life</span></a>
-        <p>A free, practical way for anyone in India to learn AI by using it. Made in Chennai by Babu Balasubramanian. No ads, no sign-up, no tracking.</p>
+        <p>A free, practical way for anyone in India to learn AI by using it. Made in Chennai by Babu Balasubramanian. No ads, no sign-up, only anonymous usage stats.</p>
       </div>
       <div><h4>Learn</h4><ul><li><a href="./#start">Find my path</a></li><li><a href="basics.html">How AI works</a></li><li><a href="course.html">12-week course</a></li><li><a href="build.html">Build a website</a></li><li><a href="syllabus.html">Syllabus</a></li><li><a href="glossary.html">Glossary</a></li></ul></div>
       <div><h4>Guides</h4><ul><li><a href="safety.html">Family AI safety</a></li><li><a href="guides.html#shop">AI for your shop</a></li><li><a href="guides.html#indian-languages">AI in Indian languages</a></li><li><a href="guides.html#jobs">AI and your job</a></li><li><a href="guides.html#next-steps">Create AI: technical path</a></li></ul></div>

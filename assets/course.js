@@ -44,7 +44,7 @@
     document.getElementById('endLine').textContent='At this pace you finish on '+end.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+'.';
   };
   var st=store.get('aiTmpl');if(st&&T[st])tmpl.value=st;var ss=store.get('aiCourseStart');if(ss)sd.value=ss;
-  tmpl.addEventListener('change',sched);sd.addEventListener('change',sched);sched();
+  tmpl.addEventListener('change',function(){(window.track||function(){})('schedule_pattern_set',{pattern:tmpl.value})});tmpl.addEventListener('change',sched);sd.addEventListener('change',sched);sched();
 
   /* token game */
   var words=[['amazing',2.5],['delicious',2.2],['like home',1.7],['spicy',1.4],['better',1.1],['salty',0.4],['purple',-2.5]];
@@ -54,7 +54,7 @@
     var draw=function(){tval.textContent=(+temp.value).toFixed(1);var p=probs();
       rows.innerHTML=words.map(function(w,i){return '<div class="row'+(i===picked?' pick':'')+'"><span>'+esc(w[0])+'</span><span class="tr"><i style="width:'+(p[i]*100).toFixed(1)+'%"></i></span><span class="v">'+(p[i]*100).toFixed(p[i]<0.01?1:0)+'%</span></div>'}).join('')};
     temp.addEventListener('input',function(){picked=-1;blank.textContent='___';draw()});
-    document.getElementById('pick').addEventListener('click',function(){var p=probs(),r=Math.random(),i=0;while(i<p.length-1&&r>p[i]){r-=p[i];i++}picked=i;blank.textContent=words[i][0];draw()});
+    document.getElementById('pick').addEventListener('click',function(){(window.track||function(){})('experiment_used',{name:'token_game'});var p=probs(),r=Math.random(),i=0;while(i<p.length-1&&r>p[i]){r-=p[i];i++}picked=i;blank.textContent=words[i][0];draw()});
     document.getElementById('reset').addEventListener('click',function(){picked=-1;blank.textContent='___';temp.value=1;draw()});
     blank.setAttribute('aria-live','polite');draw();
   }
@@ -87,8 +87,8 @@
   }
   nm.addEventListener('input',function(){store.set('aiName',nm.value);card()});
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(card);
-  document.getElementById('finDl').addEventListener('click',function(){try{var a=document.createElement('a');a.download='ai-for-real-life-progress.png';a.href=cv.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove()}catch(e){}});
-  var wa=document.getElementById('finWa');
+  document.getElementById('finDl').addEventListener('click',function(){(window.track||function(){})('progress_card_downloaded',{missions:boxes.filter(function(b){return b.checked}).length});try{var a=document.createElement('a');a.download='ai-for-real-life-progress.png';a.href=cv.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove()}catch(e){}});
+  var wa=document.getElementById('finWa');wa.addEventListener('click',function(){(window.track||function(){})('progress_shared_whatsapp')});
   function setWa(){var n=boxes.filter(function(b){return b.checked}).length;wa.href='https://wa.me/?text='+encodeURIComponent('I\'m learning AI with a free hands-on course: '+n+' of 60 missions done so far. Join me: '+A.SITE)}
 
   /* erase with a second tap to confirm */
@@ -98,6 +98,7 @@
     clearTimeout(armed);armed=null;boxes.forEach(function(b){b.checked=false});update();clr.textContent='Progress erased';clr.classList.remove('armed');setTimeout(function(){clr.textContent='Erase my progress'},2000);
   });
 
+  boxes.forEach(function(b){b.addEventListener('change',function(){if(b.checked)(window.track||function(){})('mission_ticked',{mission:b.id,week:+b.id.split('-')[0].slice(1)})})});
   boxes.forEach(function(b){b.addEventListener('change',update)});
   update();
 })();

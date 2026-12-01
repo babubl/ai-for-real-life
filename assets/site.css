@@ -230,3 +230,13 @@ details.deeper .dbody>p{margin:14px 0 6px}
 .res-list a{font-weight:700}
 .res-list .src{display:block;font-size:13.5px;color:var(--ink-3);margin-top:2px}
 .res-list span:not(.src){display:block;font-size:15px;color:var(--ink-2)}
+
+/* page feedback */
+.fb{border-top:1px solid var(--line);background:var(--surface-2);padding:48px 0}
+.fb-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px;align-items:center}
+.fb-q{font:500 28px/1.2 var(--font-display)}
+.fb-more{display:grid;gap:10px}
+.fb-more textarea{font:16px var(--font-text);color:var(--ink);background:var(--surface);border:1px solid var(--control);border-radius:var(--r-btn);padding:12px;width:100%;resize:vertical}
+.fb-more .btn{justify-self:start}
+.fb-done{font-weight:600;color:var(--success);margin:0}
+@media (max-width:800px){.fb-in{grid-template-columns:minmax(0,1fr);gap:16px}}

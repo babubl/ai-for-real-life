@@ -78,7 +78,7 @@
       '<div class="btn-row" style="margin-top:20px"><a class="btn btn-primary" href="#first-win">Start with the first win</a><a class="btn btn-secondary" href="course.html#week-1">Open Week 1</a></div>';
     status.textContent='Your route: '+r.tr.name+', '+r.items.length+' stations, about '+r.total+' weeks.';
   };
-  form.addEventListener('change',function(e){render();var i=steps.indexOf(e.target.closest('.q'));if(i>-1&&i===step){show(i<2?i+1:3)}});
+  form.addEventListener('change',function(e){var st=steps.indexOf(e.target.closest('.q'));(window.track||function(){})('quiz_answered',{step:st+1,value:e.target.value});render();if(val('who')&&val('want')&&val('time')&&st===2){var rr=route(val('who'),val('want'),val('time'));(window.track||function(){})('quiz_completed',{track:val('who'),goal:val('want'),hours:val('time'),stations:rr.items.length,weeks:rr.total})}var i=steps.indexOf(e.target.closest('.q'));if(i>-1&&i===step){show(i<2?i+1:3)}});
   back.addEventListener('click',function(){show(Math.max(0,step-1))});
   restart.addEventListener('click',function(){form.reset();store.set('aiQuiz','{}');show(0);render();var f=form.querySelector('input');if(f)f.focus()});
   var saved=store.json('aiQuiz',{}),firstOpen=0;
@@ -95,7 +95,7 @@
     panel.innerHTML='<div><h3>'+esc(t.name)+'</h3><p class="who">'+esc(t.who)+'</p><p class="first"><b>First win:</b> '+esc(t.first)+'</p><h4>You\'ll build</h4><ul>'+t.build.map(function(b){return '<li>'+esc(b)+'</li>'}).join('')+'</ul><p class="small muted">'+esc(t.tip)+'</p><a class="link-arrow" href="'+t.guide[0]+'">'+esc(t.guide[1])+'</a></div>'+
       '<div><h4>Focus weeks</h4><ul class="weeks">'+wk.map(function(n){return '<li><a href="course.html#week-'+n+'"><span>'+esc(W[n])+'</span><small>Week '+n+'</small></a></li>'}).join('')+'<li><a href="basics.html"><span>How AI works</span><small>12 lessons</small></a></li><li><a href="build.html"><span>Capstone: build your website</span><small>Level 2</small></a></li></ul></div>';
   };
-  tabs.addEventListener('click',function(e){var b=e.target.closest('button');if(b)pick(b.dataset.k)});
+  tabs.addEventListener('click',function(e){var b=e.target.closest('button');if(b){pick(b.dataset.k);(window.track||function(){})('track_viewed',{track:b.dataset.k})}});
   tabs.addEventListener('keydown',function(e){var i=keys.indexOf(document.activeElement.dataset.k);if(i<0)return;if(e.key==='ArrowRight'){e.preventDefault();pick(keys[(i+1)%keys.length],true)}if(e.key==='ArrowLeft'){e.preventDefault();pick(keys[(i+keys.length-1)%keys.length],true)}});
   pick(keys[0]);
   document.querySelectorAll('[data-track]').forEach(function(a){a.addEventListener('click',function(){pick(a.dataset.track)})});
@@ -104,7 +104,7 @@
   document.getElementById('news').innerHTML=NEWS.map(function(n){return '<li><span class="m">'+esc(n.m)+'</span><ul>'+n.items.map(function(i){return '<li>'+esc(i)+'</li>'}).join('')+'</ul></li>'}).join('');
   document.getElementById('challenge').textContent=CHALLENGE;
   var invite='I\'m learning AI with a free, practical course. Want to be my learning buddy? We do one step a week together: '+A.SITE;
-  document.getElementById('invite').href='https://wa.me/?text='+encodeURIComponent(invite);
+  document.getElementById('invite').href='https://wa.me/?text='+encodeURIComponent(invite);document.getElementById('invite').addEventListener('click',function(){(window.track||function(){})('invite_whatsapp_clicked')});
   var ci=document.getElementById('copyInvite');
   ci.addEventListener('click',function(){var d=function(m){ci.textContent=m;setTimeout(function(){ci.textContent='Copy invite'},1800)};if(navigator.clipboard){navigator.clipboard.writeText(invite).then(function(){d('Copied')},function(){d('Copy failed')})}else d('Copy failed')});
   if(COMMUNITY_LINK){var g=document.getElementById('group');g.href=COMMUNITY_LINK;g.hidden=false}
@@ -114,7 +114,7 @@
   var paint=function(){clock.textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0')};
   ts.addEventListener('click',function(){
     if(tick){clearInterval(tick);tick=null;ts.textContent='Resume';return}
-    ts.textContent='Pause';done.textContent='';
+    ts.textContent='Pause';done.textContent='';if(left===900)(window.track||function(){})('first_win_timer_started');
     tick=setInterval(function(){left--;paint();if(left<=0){clearInterval(tick);tick=null;left=900;paint();ts.textContent='Start timer';done.textContent='Time. What surprised you? Note one line, then take the quiz for your full route.'}},1000);
   });
   document.getElementById('tReset').addEventListener('click',function(){clearInterval(tick);tick=null;left=900;paint();ts.textContent='Start timer';done.textContent=''});
