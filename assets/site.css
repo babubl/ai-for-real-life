@@ -119,8 +119,8 @@ hr{border:0;border-top:1px solid var(--line);margin:32px 0}
 .menu-sheet a.row[aria-current=page]{color:var(--brand)}
 .menu-sheet .btn{margin-top:24px;width:100%}
 body.locked{overflow:hidden}
-@media (max-width:1040px){.main-nav a{padding:0 9px;font-size:14.5px}.head-row{gap:16px}}
-@media (max-width:920px){.main-nav,.head-cta{display:none}.menu-btn{display:inline-flex}}
+@media (max-width:1240px){.main-nav a{padding:0 9px;font-size:14.5px}.head-row{gap:16px}}
+@media (max-width:1100px){.main-nav,.head-cta{display:none}.menu-btn{display:inline-flex}}
 
 /* sub-bar for long pages */
 .subbar{position:sticky;top:var(--head);z-index:40;background:var(--surface);border-bottom:1px solid var(--line)}

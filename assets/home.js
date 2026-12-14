@@ -6,6 +6,10 @@
   var COMMUNITY_LINK=''; /* paste a WhatsApp or Telegram group invite link to show "Join the group" */
   var CHALLENGE='Make a 4-panel comic of a funny family moment with any AI image tool (ChatGPT, Gemini or Canva). Show it to your buddy by Sunday.';
   var NEWS=[
+    {m:'December 2026',items:[
+      'New page: AI for software teams. Prompts, tools and a 30-day plan for developers, testers, business analysts and engineering managers.',
+      'Coding tools: Cursor is now called Grok Build after SpaceX bought it. Your settings and workflows carry over.'
+    ]},
     {m:'November 2026',items:[
       'AI for Real Life launched: twelve lessons on how AI works, a 12-week hands-on course, six tracks, nine agent recipes and a Go deeper shelf on every topic.',
       'Video: Google Veo, OpenAI Sora and Kling lead on quality, and most now create sound with the picture.',
@@ -24,7 +28,7 @@
     pro:{name:'Working professionals',who:'Any job, any industry',weeks:[7,8,9,12],
       first:'Paste rough meeting notes and ask: "Turn this into decisions, action items with owners, and a 5-line summary email."',
       build:['An inbox helper that sorts mail and drafts replies','A morning briefing on your phone','A plan to win back hours from your weekly routine'],
-      tip:'Check your company\'s AI policy before pasting any work data into a tool.',guide:['guides.html#jobs','AI and your job']},
+      tip:'Check your company\'s AI policy before pasting any work data into a tool. In IT? See the page for Dev, QA, BA and managers.',guide:['tech-teams.html','AI for software teams']},
     home:{name:'Parents and home-makers',who:'Running a home and family',weeks:[5,8,10,11],
       first:'Send a photo of your fridge and ask for three dinners in under 30 minutes, plus a shopping list.',
       build:['A weekly meal plan and grocery list','A reminder helper for bills, policies and school fees','A patient homework tutor for the children'],

@@ -9,6 +9,7 @@ A free, practical "where do I start with AI?" site for everyone in India. Live a
 | `basics.html` | How AI works: 8 foundation lessons, two experiments, final quiz |
 | `course.html` | The 12-week course: missions, schedule patterns, agent recipes, progress card |
 | `guides.html` | Choosing tools, AI for your shop, Indian languages, AI and jobs, technical next steps |
+| `tech-teams.html` | AI for software teams: Dev, QA, BA and Engineering Manager guidance, prompts, 30-day plans |
 | `safety.html` | Family AI safety guide |
 | `glossary.html` | Searchable glossary |
 | `about.html` | About, FAQ, certificates, costs, privacy, disclaimer |

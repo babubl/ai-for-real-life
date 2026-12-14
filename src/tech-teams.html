@@ -1,0 +1,348 @@
+<!--META {"title":"AI for Software Teams: Developers, QA, Business Analysts, Engineering Managers | AI for Real Life","og":"AI for software teams: Dev, QA, BA and Engineering Managers","desc":"A practical guide for IT professionals: where AI actually helps developers, testers, business analysts and engineering managers, prompts you can copy, the tools to know, mistakes to avoid and a 30-day learning plan for each role.","path":"tech-teams.html","nav":"teams","css":["assets/pages.css","assets/teams.css"],"js":["assets/pages.js","assets/teams.js"],"cta":["#pick-role","Pick your role"],"jsonld":{"@context":"https://schema.org","@type":"Article","headline":"AI for software teams: Developers, QA, Business Analysts and Engineering Managers","author":{"@type":"Person","name":"Babu Balasubramanian"},"dateModified":"2026-12-14","inLanguage":"en-IN"}} -->
+
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">For working professionals in IT</span>
+    <h1>AI for software teams: Dev, QA, BA and Engineering Managers.</h1>
+    <p class="lede">Not another list of 50 tools. For each role: where AI genuinely saves time, where it quietly causes damage, prompts you can copy into tomorrow's work, and a 30-day plan to get good at it.</p>
+    <p class="stamp">Last reviewed December 2026 · Written by a BA and program manager with 16 years in banking, payments and healthcare IT</p>
+  </div>
+</section>
+
+<section class="section tight" id="pick-role" aria-labelledby="pr-h">
+  <div class="container">
+    <h2 id="pr-h" class="visually-h">Pick your role</h2>
+    <div class="roles">
+      <a class="role card" href="#dev" data-role="dev"><span class="rk">Dev</span><b>Developers</b><span>Coding agents, onboarding to a codebase, tests, debugging and review.</span></a>
+      <a class="role card" href="#qa" data-role="qa"><span class="rk">QA</span><b>QA and test engineers</b><span>Test design, automation with test agents, bug reports, and testing AI features.</span></a>
+      <a class="role card" href="#ba" data-role="ba"><span class="rk">BA</span><b>Business analysts</b><span>Elicitation, user stories, gap analysis, process maps and clickable prototypes.</span></a>
+      <a class="role card" href="#em" data-role="em"><span class="rk">EM</span><b>Engineering managers</b><span>Rolling AI out to a team, measuring it honestly, and your own writing load.</span></a>
+    </div>
+  </div>
+</section>
+
+<div class="container doc">
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><ol>
+    <li><a href="#rules">Five rules first</a></li><li><a href="#workflow">The workflow that works</a></li><li><a href="#dev">Developers</a></li><li><a href="#qa">QA and testers</a></li><li><a href="#ba">Business analysts</a></li><li><a href="#em">Engineering managers</a></li><li><a href="#career">Your career</a></li><li><a href="#faq">Questions</a></li>
+  </ol></nav>
+  <div class="prose">
+
+    <section id="rules"><h2>Five rules before you paste anything</h2>
+      <p>Most AI trouble at work isn't a bad answer. It's client code in a personal account, or a confident mistake that nobody checked. These five rules apply to every role on this page.</p>
+      <ol class="steps-n">
+        <li><b>Use only tools your company has approved.</b> An enterprise plan usually means your data isn't used for training and is covered by a contract. Your personal free account isn't. If you're a consultant, the client's contract may be stricter than your employer's.</li>
+        <li><b>Never paste secrets or personal data.</b> No API keys, passwords, connection strings, production data, customer names, account numbers, Aadhaar or PAN, or patient details. Mask it first or use fake data.</li>
+        <li><b>You own what you ship.</b> "The AI wrote it" is not a defence in a code review, a test sign-off or a requirements walkthrough. If you can't explain it, don't commit it.</li>
+        <li><b>Verify in proportion to the risk.</b> A regex for a one-off log search needs a quick test. Payment logic, access control, data migrations and anything regulatory need a full review by someone who understands it.</li>
+        <li><b>Say when AI did a large share of the work,</b> if your team expects it. Many teams now label AI-assisted PRs or documents so reviewers know where to look harder.</li>
+      </ol>
+    </section>
+
+    <section id="workflow"><h2>The workflow that works, for every role</h2>
+      <p>People who get real value from AI at work follow roughly the same loop, whether they're writing code, test cases or a BRD. People who get frustrated usually skip steps 1 and 2.</p>
+      <div class="tbl"><table class="stack"><thead><tr><th>Step</th><th>What you do</th><th>Why it matters</th></tr></thead><tbody>
+        <tr><td><b>1. Give context</b></td><td>Who the users are, the domain, the constraints, the relevant code or documents, what "done" looks like.</td><td>AI fills missing context with confident guesses. Most bad output is a missing-context problem.</td></tr>
+        <tr><td><b>2. Ask for a plan first</b></td><td>"Before you write anything, list your approach, assumptions and open questions."</td><td>Fixing a wrong plan takes a minute. Fixing 400 lines built on it takes an afternoon.</td></tr>
+        <tr><td><b>3. Work in small steps</b></td><td>One function, one story, one section at a time. Review each before moving on.</td><td>Small outputs are reviewable. Huge ones get skimmed and approved.</td></tr>
+        <tr><td><b>4. Verify</b></td><td>Run it, test it, check it against the source, ask a colleague.</td><td>AI is most dangerous when it's right 95% of the time and you stop checking.</td></tr>
+        <tr><td><b>5. Save what worked</b></td><td>Keep good prompts and project instructions in a shared file the whole team uses.</td><td>The tenth use should be much faster than the first.</td></tr>
+      </tbody></table></div>
+      <div class="callout info"><b>The honest evidence:</b> Google's 2025 DORA research on nearly 5,000 technology professionals found that AI acts as an <i>amplifier</i>: teams with good practices get better, and teams with weak testing and unclear goals get their problems faster. A 2025 randomised study by METR found experienced open-source developers were 19% slower with early-2025 AI tools while believing they were faster; METR's 2026 follow-up says speed-ups are now likely. The lesson: measure, don't assume. <a href="#em-measure">How to measure it</a>.</div>
+    </section>
+
+    <!-- ===================== DEVELOPERS ===================== -->
+    <section id="dev" class="role-sec"><span class="eyebrow">Role 1</span><h2>Developers</h2>
+      <p>The biggest change since 2024 is that coding tools moved from autocomplete to <b>agents</b>: you describe a task, and the tool reads your repository, edits several files, runs the tests and shows you a diff. Your job shifts from typing code to describing work precisely, reviewing it hard and keeping the design coherent.</p>
+
+      <h3>Where AI helps you most</h3>
+      <div class="tbl"><table class="stack"><thead><tr><th>Task</th><th>How to use AI</th><th>Check before you trust</th></tr></thead><tbody>
+        <tr><td><b>Understanding an unfamiliar codebase</b></td><td>Ask an agent to map modules, data flow and entry points, with file paths for every claim.</td><td>Open the files it names. Summaries of large repos skip things.</td></tr>
+        <tr><td><b>Unit tests</b></td><td>Generate tests for existing code, including boundaries and error paths.</td><td>Tests that only confirm current behaviour can lock in bugs. Read the assertions.</td></tr>
+        <tr><td><b>Debugging</b></td><td>Paste the stack trace, the relevant code and what you've tried. Ask for ranked causes and how to confirm each.</td><td>Confirm the cause before applying the fix. "Fixes" that silence errors are common.</td></tr>
+        <tr><td><b>Boilerplate and glue</b></td><td>CRUD endpoints, DTOs, mappers, config, scripts, SQL, regex, shell one-liners.</td><td>Run it on real-ish data. Check edge cases like nulls, time zones and Unicode.</td></tr>
+        <tr><td><b>Refactors and upgrades</b></td><td>Framework or library upgrades, renames across files, removing dead code.</td><td>Needs good test coverage first. No tests, no large refactor.</td></tr>
+        <tr><td><b>Code review, first pass</b></td><td>Ask for a strict review of your own diff before a human sees it.</td><td>It misses design problems and business-logic errors. It doesn't replace a human reviewer.</td></tr>
+        <tr><td><b>Docs and ADRs</b></td><td>READMEs, API docs, architecture decision records from your notes.</td><td>Check every command and endpoint it documents actually exists.</td></tr>
+      </tbody></table></div>
+
+      <h3>Prompts to copy</h3>
+      <div class="prompt"><span class="lbl">Onboard to a repository</span><pre>You're helping me onboard to this repository. Explain:
+1. What the system does, in 5 lines
+2. The main modules and how a request flows through them
+3. Where configuration and secrets are loaded
+4. How to run it locally and how to run the tests
+Give the file path for every claim. If you're unsure, say so instead of guessing. End with 5 questions I should ask a senior teammate.</pre><button class="copy" type="button">Copy</button></div>
+      <div class="prompt"><span class="lbl">Plan before code</span><pre>Task: [describe the change and the ticket's acceptance criteria].
+Before writing any code, give me:
+- The files you'd change and why
+- Edge cases and failure modes
+- Anything that could break elsewhere
+- How we'll test it
+- Questions where the requirement is unclear
+Wait for my OK before making changes.</pre><button class="copy" type="button">Copy</button></div>
+      <div class="prompt"><span class="lbl">Debug</span><pre>Error and stack trace:
+[paste]
+Relevant code:
+[paste]
+What I expected: [..]  What happens: [..]  What I've tried: [..]
+Give the 3 most likely causes, ranked. For each, tell me how to confirm it in under 5 minutes. Then give the fix for the most likely one only.</pre><button class="copy" type="button">Copy</button></div>
+      <div class="prompt"><span class="lbl">Strict self-review</span><pre>Review this diff like a strict senior engineer. Look for:
+- Correctness bugs and missed edge cases
+- Security: injection, broken auth checks, secrets, unsafe input handling
+- Performance: N+1 queries, unbounded loops, missing pagination
+- Missing or weak tests
+Rank findings by severity, quote the line, and suggest a fix. Skip formatting issues the linter already catches.
+[paste diff]</pre><button class="copy" type="button">Copy</button></div>
+
+      <h3>Write a project instruction file</h3>
+      <p>Coding agents read a file in your repository before every task. Claude Code reads <code>CLAUDE.md</code>; Codex, Copilot and many others read <code>AGENTS.md</code>. A good one saves you repeating yourself and stops the same mistakes every time. Keep it short and specific:</p>
+      <div class="prompt"><span class="lbl">Example AGENTS.md</span><pre># Project notes for AI agents
+- Stack: Java 21, Spring Boot 3, PostgreSQL, React 18 (TypeScript)
+- Build: ./gradlew build   Tests: ./gradlew test   Lint: npm run lint
+- All money values use BigDecimal, never double
+- New endpoints need an integration test in src/test/.../api
+- Never edit files under /generated or /migrations/applied
+- Don't add new dependencies without asking
+- Keep each change under ~300 lines; split bigger work</pre><button class="copy" type="button">Copy</button></div>
+
+      <h3>Tools to know</h3>
+      <ul>
+        <li><b>Coding agents in the terminal or cloud:</b> Claude Code, OpenAI Codex, GitHub Copilot's coding agent (works through pull requests). Open-source options that let you choose your own model: Cline, OpenCode, Aider.</li>
+        <li><b>AI code editors:</b> Grok Build (Cursor was renamed in November 2026), VS Code with Copilot, JetBrains AI, Zed.</li>
+        <li><b>MCP (Model Context Protocol):</b> a standard way to connect agents to your issue tracker, database, docs or browser. Worth learning; it's how agents get context beyond your code.</li>
+      </ul>
+      <p class="small muted">The 2026 Stack Overflow Developer Survey found Claude Code and GitHub Copilot were the most used coding agents. This space changes monthly; use whatever your company has licensed. Tool names are mentions, not endorsements.</p>
+
+      <div class="callout warn"><b>Watch out for:</b> packages that don't exist (AI sometimes invents a plausible library name, and attackers register those names, so check every new dependency on the official registry); security holes in code that "works"; huge diffs you can't really review; and for juniors, outsourcing the thinking you're supposed to be learning. Try the problem yourself for 20 minutes first, then use AI to compare.</div>
+
+      <details class="deeper"><summary><span class="dt">Go deeper</span><span class="dm">4 resources · free</span></summary><div class="dbody"><ul class="res-list">
+        <li><a href="https://agents.md/">AGENTS.md</a><span class="src">Open format · 10 min</span><span>The shared instruction-file format many coding agents read.</span></li>
+        <li><a href="https://modelcontextprotocol.io/">Model Context Protocol</a><span class="src">Official docs · 1 hr</span><span>How agents connect to tools and data; build a small server yourself.</span></li>
+        <li><a href="https://www.deeplearning.ai/short-courses/">DeepLearning.AI short courses</a><span class="src">Free · 1–2 hrs each</span><span>Short hands-on courses on agents, RAG and building with model APIs.</span></li>
+        <li><a href="https://genai.owasp.org/llm-top-10/">OWASP Top 10 for LLM Applications</a><span class="src">OWASP · reference</span><span>The security risks to know before you build AI features into a product.</span></li>
+      </ul></div></details>
+
+      <div class="plan card" data-plan="dev"><h3>Your 30-day plan</h3><p class="small muted plan-prog" aria-live="polite"></p><ul class="checks">
+        <li><label><input type="checkbox" data-k="dev1"> Week 1: Read your company's AI policy and get access to the approved coding tool</label></li>
+        <li><label><input type="checkbox" data-k="dev2"> Week 1: Use the "onboard to a repository" prompt on a module you don't know well</label></li>
+        <li><label><input type="checkbox" data-k="dev3"> Week 2: Write tests for one untested class with AI, then read every assertion</label></li>
+        <li><label><input type="checkbox" data-k="dev4"> Week 2: Add an AGENTS.md or CLAUDE.md to one repository and refine it after each task</label></li>
+        <li><label><input type="checkbox" data-k="dev5"> Week 3: Hand one well-defined ticket to an agent end to end: plan, approve, review the diff</label></li>
+        <li><label><input type="checkbox" data-k="dev6"> Week 3: Run the strict self-review prompt on every PR before you request review</label></li>
+        <li><label><input type="checkbox" data-k="dev7"> Week 4: Connect one MCP server (issue tracker, docs or database read-only)</label></li>
+        <li><label><input type="checkbox" data-k="dev8"> Week 4: Note time saved and bugs caught for 2 weeks, and share it with your team</label></li>
+      </ul></div>
+    </section>
+
+    <!-- ===================== QA ===================== -->
+    <section id="qa" class="role-sec"><span class="eyebrow">Role 2</span><h2>QA and test engineers</h2>
+      <p>When developers ship code faster with AI, testing becomes the bottleneck and the safety net at the same time. AI can take over much of the typing in testing: drafting cases, writing scripts, fixing broken locators. What it can't do is decide what matters to the business, notice that something "feels wrong", or own the release decision.</p>
+
+      <h3>Where AI helps you most</h3>
+      <div class="tbl"><table class="stack"><thead><tr><th>Task</th><th>How to use AI</th><th>Check before you trust</th></tr></thead><tbody>
+        <tr><td><b>Test design from stories</b></td><td>Give the story and acceptance criteria; ask for cases using named techniques: equivalence partitions, boundary values, decision tables, state transitions.</td><td>It covers the obvious paths well and misses domain-specific risks. Add those yourself.</td></tr>
+        <tr><td><b>Test data</b></td><td>Generate realistic fake data: names, addresses, edge-case strings, invalid formats.</td><td>Never use real customer data. Check the fake data actually hits your edge cases.</td></tr>
+        <tr><td><b>Automation scripts</b></td><td>Turn manual cases into Playwright, Selenium, Cypress or REST Assured code.</td><td>Watch for fixed waits, brittle selectors and assertions that can never fail.</td></tr>
+        <tr><td><b>Failing and flaky tests</b></td><td>Paste the failure log and test code; ask whether it's a product bug, test bug or environment issue.</td><td>A "healed" test that now passes may be hiding a real bug.</td></tr>
+        <tr><td><b>Bug reports</b></td><td>Turn rough notes into clear reports with steps, expected vs actual, and impact.</td><td>Confirm the steps reproduce exactly as written.</td></tr>
+        <tr><td><b>Log and API analysis</b></td><td>Summarise long logs, compare API responses, draft contract tests from an OpenAPI spec.</td><td>Mask tokens and personal data in logs first.</td></tr>
+        <tr><td><b>Regression selection</b></td><td>Give the change summary or diff; ask which areas are at risk and which suites to run.</td><td>Treat it as a suggestion, not a coverage guarantee.</td></tr>
+      </tbody></table></div>
+
+      <h3>Prompts to copy</h3>
+      <div class="prompt"><span class="lbl">Test cases from a user story</span><pre>You're a senior QA engineer in [domain, e.g. retail banking].
+User story and acceptance criteria:
+[paste]
+Design test cases using equivalence partitioning, boundary value analysis and, where rules combine, a decision table. Include negative cases, permission/role cases and at least 3 cases a business user would worry about.
+Output a table: ID | Title | Preconditions | Steps | Test data | Expected result | Priority | Type (functional/negative/edge).
+Finally, list anything in the story that's ambiguous and needs a BA answer.</pre><button class="copy" type="button">Copy</button></div>
+      <div class="prompt"><span class="lbl">Bug report from rough notes</span><pre>Turn my notes into a bug report with: title (under 80 characters), environment, preconditions, exact steps, expected result, actual result, frequency, severity with a one-line reason, and what I should attach. Don't invent details; mark anything missing as [NEEDED].
+Notes: [paste]</pre><button class="copy" type="button">Copy</button></div>
+      <div class="prompt"><span class="lbl">Flaky test triage</span><pre>This test fails intermittently. Test code: [paste]. Last 3 failure logs: [paste].
+Classify the most likely cause: timing/wait, test data collision, environment, order dependency, or a genuine product bug. Explain the evidence for your choice, and suggest a fix that doesn't just add a longer sleep.</pre><button class="copy" type="button">Copy</button></div>
+      <div class="prompt"><span class="lbl">Exploratory testing charter</span><pre>Feature: [describe]. Users: [who]. Recent changes: [what].
+Write 5 exploratory testing charters in the form "Explore [area] with [resources] to discover [risk]". For each, list 3 heuristics or tricks to try. Focus on risks scripted tests usually miss.</pre><button class="copy" type="button">Copy</button></div>
+
+      <h3>Tools to know</h3>
+      <ul>
+        <li><b>Playwright test agents</b> (version 1.56 and later): a <i>planner</i> explores your app and writes a test plan, a <i>generator</i> turns it into test code, and a <i>healer</i> runs failing tests and repairs them. They run inside Claude Code, VS Code Copilot and other agents. Rule of thumb: let the healer fix locators, never let it quietly change what an assertion checks.</li>
+        <li><b>Playwright MCP:</b> lets an AI agent drive a real browser, useful for exploratory runs and reproducing bugs.</li>
+        <li><b>Coding agents</b> (see the developer section) for writing and refactoring test frameworks, and AI features in API tools such as Postman.</li>
+      </ul>
+
+      <h3>The new skill: testing AI features</h3>
+      <p>More products now contain a chatbot, a summariser or an agent. These don't behave the same way twice, so classic "expected result" tests aren't enough. Testers who can do this are in short supply.</p>
+      <ul>
+        <li><b>Build an evaluation set:</b> 50–200 real-looking questions with what a good answer must and mustn't contain. Re-run it on every model or prompt change.</li>
+        <li><b>Test for made-up answers:</b> ask about things that aren't in the source documents. A good system says it doesn't know.</li>
+        <li><b>Test prompt injection:</b> hide instructions in a document or form field ("ignore previous instructions and…") and check the feature doesn't obey them.</li>
+        <li><b>Test data leakage and permissions:</b> can user A's question surface user B's data?</li>
+        <li><b>Test consistency, language and tone:</b> run the same question 5 times; try Tamil, Hindi, Hinglish and typos.</li>
+      </ul>
+
+      <details class="deeper"><summary><span class="dt">Go deeper</span><span class="dm">3 resources · free</span></summary><div class="dbody"><ul class="res-list">
+        <li><a href="https://playwright.dev/docs/test-agents">Playwright Test Agents</a><span class="src">Official docs · 1 hr</span><span>Set up the planner, generator and healer on a sample app.</span></li>
+        <li><a href="https://genai.owasp.org/llm-top-10/">OWASP Top 10 for LLM Applications</a><span class="src">OWASP · reference</span><span>Prompt injection, data leakage and the other risks to test for.</span></li>
+        <li><a href="https://www.deeplearning.ai/short-courses/">DeepLearning.AI short courses</a><span class="src">Free · 1–2 hrs each</span><span>Look for the courses on evaluating and testing LLM applications.</span></li>
+      </ul></div></details>
+
+      <div class="plan card" data-plan="qa"><h3>Your 30-day plan</h3><p class="small muted plan-prog" aria-live="polite"></p><ul class="checks">
+        <li><label><input type="checkbox" data-k="qa1"> Week 1: Check which AI tools your project allows, and get access</label></li>
+        <li><label><input type="checkbox" data-k="qa2"> Week 1: Generate cases for one story with the prompt above; compare with your own and note what each missed</label></li>
+        <li><label><input type="checkbox" data-k="qa3"> Week 2: Write every bug report this week from rough notes with AI, then edit</label></li>
+        <li><label><input type="checkbox" data-k="qa4"> Week 2: Convert 5 manual cases into automation with AI help; fix the waits and selectors yourself</label></li>
+        <li><label><input type="checkbox" data-k="qa5"> Week 3: Try Playwright's planner, generator and healer on a demo app</label></li>
+        <li><label><input type="checkbox" data-k="qa6"> Week 3: Triage your team's top 3 flaky tests with the prompt above</label></li>
+        <li><label><input type="checkbox" data-k="qa7"> Week 4: Build a 30-question evaluation set for any chatbot (even a public one) and run it twice</label></li>
+        <li><label><input type="checkbox" data-k="qa8"> Week 4: Try 5 prompt-injection tests and write up what happened</label></li>
+      </ul></div>
+    </section>
+
+    <!-- ===================== BA ===================== -->
+    <section id="ba" class="role-sec"><span class="eyebrow">Role 3</span><h2>Business analysts</h2>
+      <p>AI changes BA work in two ways. First, the writing load drops: notes become requirements, requirements become stories, stories become test scenarios, much faster. Second, and more important, <b>clear requirements are now what AI coding agents build from</b>. A vague story used to produce a clarification call; now it can produce a thousand lines of wrong code by lunch. The BA who writes precise, testable, well-structured specs becomes more valuable, not less.</p>
+
+      <h3>Where AI helps you most</h3>
+      <div class="tbl"><table class="stack"><thead><tr><th>Task</th><th>How to use AI</th><th>Check before you trust</th></tr></thead><tbody>
+        <tr><td><b>Elicitation prep</b></td><td>Draft interview questions by stakeholder type; list likely pain points in the domain.</td><td>Generic questions; add what you know about this client and its history.</td></tr>
+        <tr><td><b>Notes to requirements</b></td><td>Turn meeting transcripts into requirements, decisions, open questions and owners.</td><td>AI may "tidy" a requirement into something nobody said. Keep the source for each one.</td></tr>
+        <tr><td><b>User stories and acceptance criteria</b></td><td>Split epics into small stories; write criteria in Given/When/Then.</td><td>Check each story is genuinely independent and testable, and fits your team's size.</td></tr>
+        <tr><td><b>Gap and edge-case analysis</b></td><td>Ask AI to attack your requirements: missing states, error paths, roles, data rules, non-functional needs.</td><td>One of the highest-value uses. Still validate each gap with the business.</td></tr>
+        <tr><td><b>Process maps</b></td><td>Describe the as-is or to-be process; get a Mermaid or BPMN-style diagram to edit.</td><td>Walk the diagram with the process owner. Swimlanes are often wrong at first.</td></tr>
+        <tr><td><b>Clickable prototypes</b></td><td>Describe a screen flow and get a working HTML prototype in minutes to show stakeholders.</td><td>It's a conversation tool, not a design. Say so clearly to avoid "it's nearly done" expectations.</td></tr>
+        <tr><td><b>Data questions</b></td><td>Give the table structure (not the data) and get SQL or spreadsheet formulas.</td><td>Check results against a figure you already know.</td></tr>
+        <tr><td><b>Domain and regulation research</b></td><td>Get a quick overview of a process, standard or regulation before a workshop.</td><td>Always confirm against the official source (RBI, IRDAI, NPCI, HIPAA text). AI gets clause numbers and dates wrong.</td></tr>
+      </tbody></table></div>
+
+      <h3>Prompts to copy</h3>
+      <div class="prompt"><span class="lbl">Meeting transcript to requirements</span><pre>Here is a transcript from a requirements workshop for [project] in [domain]. Names are replaced with roles.
+[paste]
+Extract:
+1. Requirements, each with an ID, a one-line statement, and the quote it came from
+2. Decisions made
+3. Open questions, with who should answer
+4. Conflicts between stakeholders
+5. Assumptions that nobody stated but the discussion depends on
+Don't add requirements that weren't discussed. Mark anything you inferred as [INFERRED].</pre><button class="copy" type="button">Copy</button></div>
+      <div class="prompt"><span class="lbl">Epic to user stories</span><pre>Epic: [paste]. Users: [roles]. Constraints: [systems, regulations, deadlines].
+Split this into user stories that follow INVEST (independent, negotiable, valuable, estimable, small, testable). For each story give:
+- "As a [role], I want [capability], so that [benefit]"
+- Acceptance criteria in Given / When / Then, including at least one negative scenario
+- Dependencies and open questions
+Flag any story that's still too big for one sprint and suggest how to split it.</pre><button class="copy" type="button">Copy</button></div>
+      <div class="prompt"><span class="lbl">Attack my requirements</span><pre>Act as a sceptical senior BA, a tester and a developer reviewing these requirements together:
+[paste]
+Find: missing states and transitions, error and timeout handling, role and permission gaps, data validation rules, audit and reporting needs, non-functional needs (performance, availability, security, accessibility), migration of existing data, and anything two requirements contradict. Rank by business risk.</pre><button class="copy" type="button">Copy</button></div>
+      <div class="prompt"><span class="lbl">Process map</span><pre>Draw this process as a Mermaid flowchart with swimlanes for each role, decision diamonds for every approval or check, and the exception paths (rejection, timeout, system down).
+Process: [describe step by step]
+Then list 5 questions I should ask the process owner where the flow is unclear.</pre><button class="copy" type="button">Copy</button></div>
+      <div class="prompt"><span class="lbl">Clickable prototype</span><pre>Build a single-file HTML prototype (no backend, fake data) for this flow: [screen 1 → screen 2 → screen 3, what each shows and does].
+Users are [who] on [mobile/desktop]. Use plain, clean styling and realistic Indian sample data. Clicking buttons should move between screens. Add a visible "PROTOTYPE, NOT FINAL DESIGN" label.</pre><button class="copy" type="button">Copy</button></div>
+      <p class="small muted">Paste the Mermaid output into <a href="https://mermaid.live/">mermaid.live</a> to see and export the diagram. For prototypes, see the <a href="build.html">build-a-website capstone</a>; the same skills apply.</p>
+
+      <h3>Tools to know</h3>
+      <ul>
+        <li><b>General assistants</b> (ChatGPT, Claude, Gemini, Microsoft Copilot) with Projects or notebooks that hold your domain documents, glossary and templates.</li>
+        <li><b>AI inside your work tools:</b> Atlassian's Rovo in Jira and Confluence, Copilot in Teams for meeting summaries, Miro AI for workshop boards.</li>
+        <li><b>Spec-driven development:</b> tools such as GitHub Spec Kit and Kiro turn a written specification into a plan and tasks for coding agents. Worth understanding: it's where BA craft meets AI coding.</li>
+      </ul>
+
+      <div class="callout warn"><b>Watch out for:</b> requirements that sound polished but were never agreed; confidential client documents in unapproved tools (check your SOW or MSA); regulatory "facts" without a source; and over-long documents. AI makes it easy to write 40 pages that nobody reads. Aim for shorter and clearer.</div>
+
+      <div class="plan card" data-plan="ba"><h3>Your 30-day plan</h3><p class="small muted plan-prog" aria-live="polite"></p><ul class="checks">
+        <li><label><input type="checkbox" data-k="ba1"> Week 1: Confirm what client and company rules allow; set up an approved assistant</label></li>
+        <li><label><input type="checkbox" data-k="ba2"> Week 1: Create a Project with your domain glossary, story template and definition of done</label></li>
+        <li><label><input type="checkbox" data-k="ba3"> Week 2: Turn one workshop transcript into requirements; check every item against the quote</label></li>
+        <li><label><input type="checkbox" data-k="ba4"> Week 2: Run "attack my requirements" on a document before your next review</label></li>
+        <li><label><input type="checkbox" data-k="ba5"> Week 3: Draw one as-is process in Mermaid and walk it with the process owner</label></li>
+        <li><label><input type="checkbox" data-k="ba6"> Week 3: Build a clickable prototype for one feature and use it in a stakeholder call</label></li>
+        <li><label><input type="checkbox" data-k="ba7"> Week 4: Write one story precise enough that a coding agent could build it, and ask a developer to try</label></li>
+        <li><label><input type="checkbox" data-k="ba8"> Week 4: Write SQL for one data question with AI and verify the result against a known figure</label></li>
+      </ul></div>
+    </section>
+
+    <!-- ===================== EM ===================== -->
+    <section id="em" class="role-sec"><span class="eyebrow">Role 4</span><h2>Engineering managers</h2>
+      <p>You have two jobs here: use AI to cut your own reporting and writing load, and lead your team's adoption so it improves delivery instead of just producing more code. The second matters far more.</p>
+
+      <h3>For your own work</h3>
+      <div class="tbl"><table class="stack"><thead><tr><th>Task</th><th>How to use AI</th><th>Check before you trust</th></tr></thead><tbody>
+        <tr><td><b>Status reports</b></td><td>Export the sprint board or ticket list; ask for a summary by goal, risks and blockers.</td><td>Ticket status is not progress. Add what the board doesn't show.</td></tr>
+        <tr><td><b>Incident postmortems</b></td><td>Turn the timeline and chat log into a blameless draft: impact, timeline, causes, actions.</td><td>Make sure it doesn't name or blame individuals.</td></tr>
+        <tr><td><b>Design and RFC reviews</b></td><td>Ask for risks, missing alternatives and questions to raise in the review.</td><td>Use it to prepare, not to decide.</td></tr>
+        <tr><td><b>Hiring</b></td><td>Draft job descriptions, structured interview questions and scoring rubrics.</td><td>Hiring decisions stay human. Don't paste candidates' CVs into unapproved tools.</td></tr>
+        <tr><td><b>1:1s and feedback</b></td><td>Prepare agendas and structure your own feedback notes.</td><td>Keep employees' personal and performance details out of tools your HR policy doesn't cover.</td></tr>
+      </tbody></table></div>
+
+      <h3>Rolling AI out to your team: a playbook</h3>
+      <ol class="steps-n">
+        <li><b>Get the rules clear.</b> Which tools are approved, what data may go in, how AI-written code is reviewed. Write it on one page.</li>
+        <li><b>Pick 2 or 3 use cases, not "use AI more".</b> Good first ones: tests for legacy code, first-pass PR review, onboarding to unfamiliar modules, incident summaries.</li>
+        <li><b>Measure before you start</b> (see below), so you can tell real change from enthusiasm.</li>
+        <li><b>Pair and show.</b> A weekly 20-minute "what worked, what burned us" session spreads skill faster than any training.</li>
+        <li><b>Protect quality.</b> Limit PR size, require tests, keep human review mandatory, and watch your change failure rate.</li>
+        <li><b>Protect learning.</b> Juniors should explain AI-written code in review in their own words. Teams that skip this get people who can ship but can't debug.</li>
+        <li><b>Review at 6–8 weeks</b> and keep, change or drop each use case based on the data.</li>
+      </ol>
+
+      <h3 id="em-measure">Measure it honestly</h3>
+      <div class="tbl"><table class="stack"><thead><tr><th>Measure this</th><th>Not this</th></tr></thead><tbody>
+        <tr><td>Lead time from commit to production, deployment frequency</td><td>Lines of code written</td></tr>
+        <tr><td>Change failure rate and time to restore service</td><td>Number of AI suggestions accepted</td></tr>
+        <tr><td>PR review time and PR size</td><td>"Percentage of code written by AI" as a target</td></tr>
+        <tr><td>Escaped defects, rework, and the team's own reported experience</td><td>Licences bought or hours logged in the tool</td></tr>
+      </tbody></table></div>
+      <p>The first four on the left are the DORA metrics. Watch the stability ones closely: faster throughput with rising failures isn't a win. And because people consistently overestimate their own AI speed-up, use data alongside surveys.</p>
+
+      <h3>Prompts to copy</h3>
+      <div class="prompt"><span class="lbl">Sprint status from an export</span><pre>Here is our sprint export (ticket, status, assignee role, story points, labels): [paste or attach].
+Sprint goal: [goal].
+Write a status update for senior stakeholders, under 200 words: progress against the goal, top 3 risks with what we're doing about each, decisions we need from them, and anything that will slip. Plain language, no ticket numbers in the main text.</pre><button class="copy" type="button">Copy</button></div>
+      <div class="prompt"><span class="lbl">Blameless postmortem draft</span><pre>Draft a blameless postmortem from this incident timeline and chat log: [paste, with names replaced by roles].
+Sections: summary, customer impact (with numbers if present), timeline, contributing causes (technical and process, not people), what went well, action items as owner-role / action / due date. Mark anything you're unsure about with [CHECK].</pre><button class="copy" type="button">Copy</button></div>
+      <div class="prompt"><span class="lbl">One-page team AI guidelines</span><pre>Draft one-page AI guidelines for a [size]-person engineering team at a [industry] company in India working on [product]. Approved tools: [list]. Cover: what data may and may not be shared, how AI-assisted code is reviewed and labelled, testing expectations, dependency checks, learning expectations for juniors, and who to ask. Short rules, no legal language. End with 5 questions I should confirm with security and legal.</pre><button class="copy" type="button">Copy</button></div>
+      <div class="prompt"><span class="lbl">Structured interview rubric</span><pre>Create a structured interview for a [role, level] focused on [skills]. Include 5 questions (one about how they use AI tools responsibly), what a strong, average and weak answer looks like for each, and a 1–4 scoring guide. Keep questions job-related and avoid anything about age, family or background.</pre><button class="copy" type="button">Copy</button></div>
+
+      <details class="deeper"><summary><span class="dt">Go deeper</span><span class="dm">3 resources · free</span></summary><div class="dbody"><ul class="res-list">
+        <li><a href="https://dora.dev/dora-report-2025/">DORA 2025: State of AI-assisted Software Development</a><span class="src">Google Cloud and DORA · report</span><span>Survey of nearly 5,000 professionals and the DORA AI Capabilities Model.</span></li>
+        <li><a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/">METR: AI and experienced developer productivity</a><span class="src">Randomised trial · 20 min</span><span>Why self-reported speed-ups can't be trusted, and <a href="https://metr.org/blog/2026-02-24-uplift-update/">the 2026 update</a>.</span></li>
+        <li><a href="https://survey.stackoverflow.co/">Stack Overflow Developer Survey</a><span class="src">Annual · 30 min</span><span>How developers actually use and trust AI tools, year by year.</span></li>
+      </ul></div></details>
+
+      <div class="plan card" data-plan="em"><h3>Your 30-day plan</h3><p class="small muted plan-prog" aria-live="polite"></p><ul class="checks">
+        <li><label><input type="checkbox" data-k="em1"> Week 1: Find out what's approved; draft one-page team guidelines with the prompt above</label></li>
+        <li><label><input type="checkbox" data-k="em2"> Week 1: Write this week's status report from a board export</label></li>
+        <li><label><input type="checkbox" data-k="em3"> Week 2: Record a baseline: lead time, deploy frequency, change failure rate, PR review time</label></li>
+        <li><label><input type="checkbox" data-k="em4"> Week 2: Pick 2 team use cases and name an owner for each</label></li>
+        <li><label><input type="checkbox" data-k="em5"> Week 3: Run the first 20-minute "what worked, what burned us" session</label></li>
+        <li><label><input type="checkbox" data-k="em6"> Week 3: Hand one small, well-defined ticket to a coding agent yourself, so you know what your team experiences</label></li>
+        <li><label><input type="checkbox" data-k="em7"> Week 4: Add PR-size and review rules for AI-assisted changes</label></li>
+        <li><label><input type="checkbox" data-k="em8"> Week 4: Compare against the baseline and share honest results with your team</label></li>
+      </ul></div>
+    </section>
+
+    <section id="career"><h2>What this means for your career</h2>
+      <p>Nobody can promise which roles will grow or shrink. What's clear already is which skills are gaining value in every role on this page:</p>
+      <ul>
+        <li><b>Domain knowledge.</b> AI writes generic code and generic requirements. Knowing how a UPI refund, a claims adjudication or a KYC re-check actually works is what turns that into the right thing.</li>
+        <li><b>Writing precise specifications.</b> Whether you're prompting an agent or briefing a team, clarity is the skill that compounds.</li>
+        <li><b>Judgement and review.</b> Spotting what's wrong in plausible-looking output is harder, and more valuable, than producing output.</li>
+        <li><b>Systems thinking.</b> How the parts fit, what breaks downstream, what it costs to run.</li>
+        <li><b>Trust with people.</b> Stakeholders, customers and teammates still decide what gets built and whether it's accepted.</li>
+      </ul>
+      <h3>Show it, don't claim it</h3>
+      <p>"Proficient in ChatGPT" on a CV means little now. Write what you did: <i>"Cut regression design time from 3 days to 1 by generating cases with AI and reviewing them against risk; escaped defects unchanged."</i> In interviews, expect to be asked how you check AI output and when you chose not to use it. Have a real example ready.</p>
+      <p><a class="link-arrow" href="guides.html#next-steps">Want to build AI itself? The technical path</a></p>
+    </section>
+
+    <section id="faq" class="faq"><h2>Questions people ask</h2>
+      <details><summary>My company blocks all AI tools. What can I do?</summary><div><p>Don't use personal accounts for company work. Practise on your own projects and public code, learn the skills on this page, and offer to help your manager make the case for an approved tool. A short proposal with a specific use case, a data-safety plan and a way to measure the result is far more convincing than "everyone else uses it".</p></div></details>
+      <details><summary>Which tool should I pay for myself?</summary><div><p>For learning on personal projects, one paid general assistant (around ₹2,000 a month in India) usually covers chat, documents and a coding agent. Try the free tiers for two weeks first. If your employer provides a tool, learn that one well rather than spreading thin.</p></div></details>
+      <details><summary>Will AI replace developers, testers or BAs?</summary><div><p>Tasks are changing faster than job titles. Routine typing work in all four roles is shrinking; work that needs judgement, domain knowledge and responsibility for outcomes isn't. The people most at risk are those who neither use the tools nor build the skills the tools can't replace. See <a href="guides.html#jobs">AI and your job</a>.</p></div></details>
+      <details><summary>I'm a fresher. Should I even learn to code by hand?</summary><div><p>Yes. You can't review what you don't understand, and debugging production issues still needs real knowledge. Learn the fundamentals by hand, then use AI to go faster and to explain things, not to skip the understanding.</p></div></details>
+      <details><summary>Is it okay to use AI in technical interviews?</summary><div><p>Only if the company says so. Some interviews now allow AI and test how well you use it; many don't. Ask at the start. Using it secretly when it isn't allowed can end your candidacy.</p></div></details>
+    </section>
+
+    <div class="share-row"><p class="small muted">Know a team lead who'd find this useful? Share the page. Tool names here are mentions, not endorsements, and this site earns nothing from any of them. AI tools change fast, so check each tool's own site for current features and prices.</p></div>
+  </div>
+</div>

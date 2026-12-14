@@ -1,0 +1,22 @@
+/* AI for software teams page: role picker and 30-day plans */
+#pick-role{padding-block:40px 0}
+.roles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.role{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+.role:hover{border-color:var(--brand);color:var(--ink);transform:translateY(-2px)}
+.role b{font:600 21px/1.25 var(--font-display)}
+.role span:not(.rk){color:var(--ink-2);font-size:15.5px;line-height:1.5}
+.rk{align-self:flex-start;font:700 13px/1 var(--font-mono);letter-spacing:.04em;color:var(--on-brand);background:var(--brand);border-radius:var(--r-sm);padding:6px 8px;margin-bottom:6px}
+.role-sec{border-top:1px solid var(--line-strong);padding-top:40px!important}
+.role-sec .eyebrow{margin-bottom:6px}
+.plan{margin-top:36px;background:var(--surface-2);border-color:var(--line)}
+.plan h3{margin:0 0 4px}
+.plan-prog{margin:0 0 8px}
+.checks{list-style:none;padding:0;margin:0}
+.checks li{margin:0;border-top:1px solid var(--line)}
+.checks li:first-child{border-top:0}
+.checks label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;cursor:pointer;line-height:1.5}
+.checks input{flex:none;width:20px;height:20px;margin-top:3px;accent-color:var(--brand)}
+.checks input:checked+*,.checks label:has(input:checked){color:var(--ink-3);text-decoration:line-through;text-decoration-color:var(--line-strong)}
+@media (max-width:1000px){.roles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.roles{grid-template-columns:minmax(0,1fr)}.role b{font-size:19px}}
+@media print{.plan{break-inside:avoid}}

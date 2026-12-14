@@ -24,7 +24,7 @@
       if(e.key==='Tab'){var els=[].slice.call(sheet.querySelectorAll('a,button'));if(!els.length)return;var first=els[0],last=els[els.length-1];
         if(e.shiftKey&&document.activeElement===first){e.preventDefault();btn.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();btn.focus()}}
     });
-    window.addEventListener('resize',function(){if(window.innerWidth>920&&!sheet.hidden)close()});
+    window.addEventListener('resize',function(){if(window.innerWidth>1100&&!sheet.hidden)close()});
   }
 
   document.querySelectorAll('.copy').forEach(function(b){
